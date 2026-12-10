@@ -1,0 +1,37 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, "Microsoft YaHei", sans-serif;
+  background: #11151b;
+  color: #e6edf5;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1500px; margin: auto; padding: 24px clamp(16px, 4vw, 56px) 40px; }
+.masthead, .toolbar, .actions, .export { display: flex; align-items: center; gap: 12px; }
+.masthead, .toolbar { justify-content: space-between; }
+.masthead { margin-bottom: 24px; }
+h1 { font-size: 26px; margin: 0; letter-spacing: -0.04em; }
+h1 span { font-size: 14px; margin-left: 10px; color: #9caabc; font-weight: 500; letter-spacing: 0; }
+a { color: #a2cfff; font-size: 14px; }
+.workspace { display: grid; gap: 16px; grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr); }
+section { border: 1px solid #303947; border-radius: 12px; background: #191f28; min-width: 0; }
+.toolbar { min-height: 62px; padding: 12px 16px; border-bottom: 1px solid #303947; }
+h2, label { font-size: 14px; font-weight: 650; margin: 0; }
+select, button { font: inherit; font-size: 14px; padding: 8px 12px; border: 1px solid #3c4859; border-radius: 6px; background: #242d39; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+#generate { background: #9bcefb; border-color: #9bcefb; color: #102336; font-weight: 700; }
+:focus-visible { outline: 2px solid #9bcefb; outline-offset: 2px; }
+textarea { display: block; width: calc(100% - 32px); min-height: 280px; height: 42vh; resize: vertical; padding: 14px; margin: 16px; border: 1px solid #303947; border-radius: 6px; background: #11161e; color: #d6eafe; font: 14px/1.6 ui-monospace, Consolas, monospace; }
+.actions { margin: 16px; }
+.shortcut, #status, .viewport-hint { color: #a8b5c6; font-size: 13px; }
+#status, .viewport-hint { margin: 12px 16px 16px; overflow-wrap: anywhere; }
+#status.error { color: #ffadad; }
+pre { margin: 16px; font: 12px/1.55 ui-monospace, Consolas, monospace; color: #a8b5c6; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 12rem; overflow: auto; }
+model-viewer { display: block; width: 100%; height: min(65vh, 680px); min-height: 360px; background: radial-gradient(ellipse at center, #39485c, #202936 70%); }
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  textarea { height: 240px; min-height: 180px; }
+  model-viewer { height: 44vh; min-height: 280px; }
+}

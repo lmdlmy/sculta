@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11151b">
+  <title>Sculta · 浏览器建模</title>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1>Sculta <span>浏览器建模</span></h1>
+      <a href="https://github.com/lmdlmy/sculta/blob/main/docs/reference/language-and-formats.md">语法文档 ↗</a>
+    </header>
+    <div class="workspace">
+      <section class="editor" aria-labelledby="script-label">
+        <div class="toolbar">
+          <label id="script-label" for="script">Sculta-Pipe</label>
+          <select id="example" aria-label="建模示例">
+            <option value="flange">带孔板</option>
+            <option value="assembly">底座与圆柱</option>
+            <option value="custom" hidden>自定义脚本</option>
+          </select>
+        </div>
+        <textarea id="script" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="actions">
+          <button id="generate" type="button" disabled>生成模型</button>
+          <span class="shortcut">Ctrl / ⌘ + Enter</span>
+        </div>
+        <p id="status" role="status">正在初始化…</p>
+        <pre id="details" aria-label="建模日志" hidden></pre>
+      </section>
+      <section class="preview" aria-labelledby="preview-label">
+        <div class="toolbar">
+          <h2 id="preview-label">三维预览</h2>
+          <div class="export">
+            <select id="format" aria-label="导出格式">
+              <option>GLB</option>
+              <option>STL</option>
+              <option>OBJ</option>
+              <option>STEP</option>
+            </select>
+            <button id="download" type="button" disabled>下载</button>
+          </div>
+        </div>
+        <model-viewer id="viewer" camera-controls touch-action="pan-y" shadow-intensity="0.7"
+          alt="Sculta 生成的三维模型"></model-viewer>
+        <p class="viewport-hint">拖动旋转 · 滚轮或双指缩放</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
